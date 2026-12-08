@@ -3,11 +3,11 @@ name: Test SQLite Connection
 on:
   pull_request:
     branches:
-      - master
-    types: [opened, synchronize, reopened]
+    - master
+    types: [ opened, synchronize, reopened ]
   push:
     branches:
-      - master
+    - master
 
 jobs:
   sqlite-connection:
@@ -16,27 +16,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        php-version: [ '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
 
     name: PHP ${{ matrix.php-version }} + SQLite
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    - name: Checkout
+      uses: actions/checkout@v4
 
-      - name: Setup PHP ${{ matrix.php-version }}
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-version }}
-          extensions: sqlite3, pdo_sqlite
-          coverage: none
+    - name: Setup PHP ${{ matrix.php-version }}
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ matrix.php-version }}
+        extensions: sqlite3, pdo_sqlite
+        coverage: none
 
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --no-scripts
+    - name: Install Composer dependencies
+      run: composer install --no-interaction --no-scripts
 
-      - name: Run SQLite connection tests
-        run: |
-          php tests/Database/Connections/SQLite/test.default.php
+    - name: Run SQLite connection tests
+      run: |
+        php tests/Database/Connections/SQLite/test.default.php
 
-      - name: Run SQLite query and ORM tests
-        run: php tests/Database/Queries/run.php sqlite
+    - name: Run SQLite query and ORM tests
+      run: php tests/Database/Queries/run.php sqlite
