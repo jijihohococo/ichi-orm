@@ -9,7 +9,7 @@ on:
     - master
 
 jobs:
-  # 🔧 Auto-fix coding standards (only once, PHP 8.1)
+  # 🔧 Auto-fix coding standards (only once, PHP 8.6)
   phpcbf-fix:
     runs-on: ubuntu-latest
     steps:
