@@ -11,7 +11,10 @@
 		}
 	],
 	"require": {
-		"php": ">=7.3|>=8.0"
+		"php": ">=7.3",
+		"ext-pdo": "*",
+    	"ext-ctype": "*",
+    	"ext-json": "*"
 	},
 	"autoload": {
 		"psr-4": {
