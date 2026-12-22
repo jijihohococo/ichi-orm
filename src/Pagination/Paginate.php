@@ -32,19 +32,21 @@ class Paginate
         $domainName = getDomainName();
         $totalPerPage = count($objectArray);
         $to = ($from + $totalPerPage) - 1;
+        $to = $to <= 0 || $to > $total ? null : $to;
+        $from = $to === null ? null : $from;
 
         return [
             'current_page' => $this->currentPage,
             'data' => $objectArray,
             'first_page_url' => makePaginateLink($domainName, '1'),
-            'from' => $from > $totalPages ? null : $from,
+            'from' => $from,
             'last_page' => $totalPages,
             'last_page_url' => makePaginateLink($domainName, $totalPages),
             'next_page_url' => $nextPage <= $totalPages ? makePaginateLink($domainName, $nextPage) : null,
             'path' => $domainName,
             'per_page' => $this->perPage,
             'prev_page_url' => $previousPage !== null ? makePaginateLink($domainName, $previousPage) : null,
-            'to' => $to <= 0 || $to > $total ? null : $to,
+            'to' => $to,
             'total' => $totalPerPage
         ];
     }
